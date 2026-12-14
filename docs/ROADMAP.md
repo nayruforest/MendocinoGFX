@@ -1,0 +1,45 @@
+# Feuille de route
+
+## Cible matérielle
+
+| Élément | Valeur |
+|---|---|
+| Machine | ASUS Vivobook Go E1504FA, BIOS E1504FA.320 |
+| CPU | AMD Ryzen 5 7520U (Mendocino, Zen 2, 4C/8T) |
+| iGPU | Radeon 610M, PCI `1002:1506`, subsys `1043:282D`, rev `C1` |
+| RAM | 2 × 8 Go DDR5-5500 (mémoire partagée avec l'iGPU) |
+| Blocs IP attendus (à confirmer en phase 1) | GC 10.3.7 · DCN 3.1.6 · PSP 13.0.8 · SMU 13.0.8 · VCN 3.1.2 · SDMA 5.2.7 |
+
+## Phase 0 — Banc d'essai
+- [ ] SSD USB externe + adaptateur USB-C → Ethernet (RTL8153)
+- [ ] EFI OpenCore : AMD Vanilla (4 cœurs), quirks AMD, SMBIOS MacBookPro16,3, VoodooPS2, USBToolBox
+- [ ] Sonoma installé, démarrage en framebuffer GOP (sans accélération)
+- [ ] Journal de démarrage verbeux (`-v keepsyms=1 debug=0x100`) récupéré
+
+## Phase 1 — Sonde (MendocinoProbe)
+- [x] Kext IOKit : attache PCI, infos PCI, mappage BAR5
+- [x] Dump de la table IP discovery dans l'IORegistry
+- [x] Décodeur Python
+- [ ] Test sur la machine, confirmation des versions de blocs
+- [ ] Si la lecture VRAM échoue : lecture de la table via ACPI (`_DSM`) ou via le BAR0
+
+## Phase 2 — Cartographie
+- [ ] Extraire de Sonoma : `AMDRadeonX6000.kext`, `AMDRadeonX6000Framebuffer.kext`, `AMDRadeonX6000HWServices.kext`, `AMDRadeonX6000HWLibs.kext`
+- [ ] Lister les ASIC pris en charge (Navi 21/23…), les tables de firmware, les chemins d'init
+- [ ] Étudier comment NootedRed (Vega iGPU) gère l'UMA et comment NootRX gère un ASIC Navi non prévu
+- [ ] Décider : quel ASIC Apple « imiter », que remplacer par nos propres fonctions
+
+## Phase 3 — Initialisation
+- [ ] Kext Lilu : routage des fonctions clés de X6000HWLibs
+- [ ] Mémoire : remplacer la gestion VRAM par la mémoire réservée (carveout UMA)
+- [ ] Firmware : charger les binaires Mendocino (linux-firmware : `gc_10_3_7_*`, `psp_13_0_8_*`, `dcn_3_1_6_dmcub`…)
+- [ ] PSP / SMU : séquence d'initialisation, sans modifier les réglages d'alimentation
+
+## Phase 4 — Affichage
+- [ ] Adapter le framebuffer DCN 3.0 d'Apple au DCN 3.1.6 (offsets, DMUB, horloges)
+- [ ] Écran interne eDP à la résolution native, rétroéclairage
+- [ ] Sortie HDMI
+
+## Phase 5 — Accélération
+- [ ] Anneau GFX, SDMA
+- [ ] QE/CI, puis Metal

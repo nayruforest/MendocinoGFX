@@ -1,0 +1,33 @@
+name: build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  kext:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: MacKernelSDK
+        run: git clone --depth 1 https://github.com/acidanthera/MacKernelSDK.git ../MacKernelSDK
+
+      - name: Compilation (Debug et Release identiques pour la phase 1)
+        run: |
+          make SDK=../MacKernelSDK VERSION=0.1.0-${GITHUB_SHA::7}
+          plutil -lint build/MendocinoProbe.kext/Contents/Info.plist
+          file build/MendocinoProbe.kext/Contents/MacOS/MendocinoProbe
+          nm -g build/MendocinoProbe.kext/Contents/MacOS/MendocinoProbe | grep -E "kmod_info|MendocinoProbe" | head
+
+      - name: Archive
+        run: |
+          cd build && ditto -c -k --keepParent MendocinoProbe.kext MendocinoProbe.kext.zip
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MendocinoProbe-${{ github.sha }}
+          path: |
+            build/MendocinoProbe.kext.zip
+            tools/parse_ipdiscovery.py
