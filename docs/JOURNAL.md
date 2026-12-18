@@ -22,3 +22,7 @@
 - Premier lancement sous Windows : 16 tables lues, 18 SSDT présentes (une seule lisible), **DSDT absente**
   de l'énumération Windows. Correctif : demande explicite de DSDT/FACS, secours par le registre
   (`HKLM\HARDWARE\ACPI\DSDT`). MSDM (clé de produit Windows) n'est plus enregistrée.
+- Relevé ACPI Windows reçu (DSDT 77 Ko, 1 SSDT sur 18, VFCT). Analyse dans ACPI_ANALYSIS.md :
+  EC en accès mémoire (pas d'ECEnabler a priori), I2C/GPIO actifs sous macOS (TSOS reste 0x75),
+  **pas de S3** (Modern Standby seulement → pas de veille sous macOS), pavé tactile et processeurs
+  dans des SSDT manquantes. VBIOS Mendocino identifié dans la VFCT. Première SSDT : SSDT-EC-USBX.
