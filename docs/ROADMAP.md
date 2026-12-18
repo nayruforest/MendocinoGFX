@@ -8,7 +8,9 @@
 | CPU | AMD Ryzen 5 7520U (Mendocino, Zen 2, 4C/8T) |
 | iGPU | Radeon 610M, PCI `1002:1506`, subsys `1043:282D`, rev `C1` |
 | RAM | 2 × 8 Go DDR5-5500 (mémoire partagée avec l'iGPU) |
-| Blocs IP attendus (à confirmer en phase 1) | GC 10.3.7 · DCN 3.1.6 · PSP 13.0.8 · SMU 13.0.8 · VCN 3.1.2 · SDMA 5.2.7 |
+| Blocs IP (**confirmés**, relevé Linux 2026-12-18) | GC 10.3.7 · DMU/DCN 3.1.6 · MP0/PSP 13.0.8 · MP1/SMU 13.0.8 · VCN (UVD) 3.1.1 · SDMA 5.2.7 · MMHUB/ATHUB 2.4.0 · HDP 5.2.0 · OSSSYS 5.2.1 · NBIF 7.5.1 · SMUIO 13.0.9 · UMC 10.0.1 · DF 3.0.3 · ACP 6.0.0 |
+| Mémoire réservée (carveout UMA) | 512 Mo (VRAM visible 512 Mo), GTT 7 627 Mo |
+| Position PCI | 0000:03:00.0, derrière le pont 00:08.1 |
 
 ## Phase 0 — Banc d'essai
 - [ ] SSD USB externe + adaptateur USB-C → Ethernet (RTL8153)
@@ -25,7 +27,8 @@
 - [x] Dump de la table IP discovery dans l'IORegistry
 - [x] Décodeur Python
 - [x] Script de relevé sous Linux live (`tools/collect_linux.sh`, voir LINUX_LIVE.md)
-- [ ] Relevé Linux live effectué : versions des blocs, firmwares, tables ACPI
+- [x] Relevé Linux live effectué : versions des blocs confirmées, 18 SSDT, table discovery brute (10 240 o), VBIOS
+- [ ] Analyse de l'archive Linux : firmwares chargés, SSDT pavé tactile / processeurs
 - [ ] Test de MendocinoProbe sur la machine, comparaison avec le relevé Linux
 - [ ] Si la lecture VRAM échoue : lecture de la table via ACPI (`_DSM`) ou via le BAR0
 

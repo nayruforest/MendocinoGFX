@@ -82,7 +82,7 @@ for d in /sys/kernel/debug/dri/*/; do
 		[ -e "$d/$f" ] && cat "$d/$f" >"$OUT/debugfs/$f.bin" 2>/dev/null && say "$f : $(stat -c %s "$OUT/debugfs/$f.bin") octets copiés"
 	done
 	say "Firmware chargés (amdgpu_firmware_info) :"
-	sed 's/^/  /' "$d/amdgpu_firmware_info" | tee -a "$SUM" >/dev/null
+	sed 's/^/  /' "$d/amdgpu_firmware_info" | tee -a "$SUM"
 	break
 done
 
@@ -90,9 +90,9 @@ done
 dmesg >"$OUT/dmesg.txt" 2>/dev/null
 say ""
 say "--- Firmware demandés par amdgpu (dmesg) ---"
-grep -oE 'amdgpu/[A-Za-z0-9_./-]+\.bin' "$OUT/dmesg.txt" | sort -u | tee -a "$SUM" >/dev/null
+grep -oE 'amdgpu/[A-Za-z0-9_./-]+\.bin' "$OUT/dmesg.txt" | sort -u | tee -a "$SUM"
 grep -iE 'amdgpu|drm' "$OUT/dmesg.txt" >"$OUT/dmesg_amdgpu.txt"
-grep -iE 'firmware|discovery|vram|gart|smu|psp|dmub|dcn|error|fail' "$OUT/dmesg_amdgpu.txt" | head -60 | sed 's/^/  /' >>"$SUM"
+grep -iE 'firmware|discovery|vram|gart|smu|psp|dmub|dcn|error|fail' "$OUT/dmesg_amdgpu.txt" | head -60 | sed "s/^/  /" | tee -a "$SUM"
 # Les fichiers firmware présents sur la clé live (noms utiles pour la phase 3)
 ls /lib/firmware/amdgpu/ 2>/dev/null | grep -E '^(gc_10_3_7|psp_13_0_8|dcn_3_1_6|vcn_3_1_2|sdma_5_2_7|yellow_carp)' >"$OUT/firmware_disponibles.txt"
 

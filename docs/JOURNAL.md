@@ -27,3 +27,7 @@
   **pas de S3** (Modern Standby seulement → pas de veille sous macOS), pavé tactile et processeurs
   dans des SSDT manquantes. VBIOS Mendocino identifié dans la VFCT. Première SSDT : SSDT-EC-USBX.
 - `collect_linux.sh` : MSDM/SLIC (clé de produit Windows) ne sont plus copiées ; affiche le nombre de SSDT.
+- Relevé Linux live (distribution « Pond », noyau 7.3.8) : blocs IP confirmés (GC 10.3.7, DCN 3.1.6,
+  PSP/SMU 13.0.8, SDMA 5.2.7) ; **VCN 3.1.1** (et non 3.1.2 supposé). Carveout UMA 512 Mo.
+  `amdgpu_discovery` (10 240 o) et `amdgpu_vbios` (44 544 o) disponibles dans debugfs.
+- Script : la liste des firmwares et l'extrait dmesg ne s'affichaient que dans resume.txt, pas à l'écran (corrigé).
