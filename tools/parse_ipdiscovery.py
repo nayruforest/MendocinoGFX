@@ -28,7 +28,8 @@ HW_IDS = {
     28: "L2IMU", 32: "VCE", 34: "MMHUB", 35: "ATHUB", 36: "DBGU_NBIO", 37: "DFX",
     38: "DBGU0", 39: "DBGU1", 40: "OSSSYS", 41: "HDP", 42: "SDMA0", 43: "SDMA1",
     44: "ISP", 45: "DBGU_IO", 46: "DF", 47: "CLKB", 48: "FCH", 49: "DFX_DAP",
-    68: "SDMA2", 69: "SDMA3", 108: "NBIF", 255: "MP0 (PSP)",
+    68: "SDMA2", 69: "SDMA3", 70: "PCIE", 108: "NBIF", 150: "UMC (mémoire)", 216: "XGBE",
+    255: "MP0 (PSP)",
     271: "DMU (affichage DCN)", 272: "DIO", 274: "DAZ",
 }
 

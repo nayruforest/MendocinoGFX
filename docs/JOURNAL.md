@@ -31,3 +31,7 @@
   PSP/SMU 13.0.8, SDMA 5.2.7) ; **VCN 3.1.1** (et non 3.1.2 supposé). Carveout UMA 512 Mo.
   `amdgpu_discovery` (10 240 o) et `amdgpu_vbios` (44 544 o) disponibles dans debugfs.
 - Script : la liste des firmwares et l'extrait dmesg ne s'affichaient que dans resume.txt, pas à l'écran (corrigé).
+- Archive Linux analysée. amdgpu initialise toute la puce sans erreur (PSP, SMU 90.49.0, DCN 3.1.6/DMUB,
+  GFX, SDMA, VCN). Décodeur `parse_ipdiscovery.py` validé sur la vraie table (checksum OK, 32 blocs).
+  Liste des firmwares établie (ROADMAP phase 3). SSDT11 : pavé tactile `\_SB.I2CA.TPDD` (I2C 0x15,
+  GPIO 8). SSDT2 : processeurs en ACPI0007 → **SSDT-CPUR** écrite et compilée.

@@ -2,7 +2,8 @@
 
 Source : relevé Windows du 2026-12-18 (`captures/mgfx-acpi-20261218-144043.zip`), décompilé avec
 iasl 20230628. Fichiers `.dsl` dans `captures/acpi-windows-20261218/`.
-**Manquent : 17 des 18 SSDT** (limite de Windows) → à compléter avec la clé Linux live.
+Complété le 2026-12-18 par le relevé Linux live : les 18 SSDT, décompilées dans `captures/linux-20261218/acpi/`
+(SSDT10, qui ne concerne que le Wi-Fi, ne se décompile pas isolément : doublon `\_SB.PCI0.GPP2.WLAN._STA`).
 
 ## Périphériques clés
 
@@ -15,7 +16,8 @@ iasl 20230628. Fichiers `.dsl` dans `captures/acpi-windows-20261218/`.
 | `\_SB.PCI0.PS2K` | MSFT0001 / PNP0303 | Clavier PS/2 | VoodooPS2Controller |
 | `\_SB.GPIO` | AMDI0030 | Contrôleur GPIO AMD | requis par VoodooI2C (interruptions du pavé tactile) |
 | `\_SB.I2CA` … `I2CD` | AMDI0010 | Contrôleurs I2C AMD | VoodooI2C |
-| (SSDT manquante) | ASUP1200 | **Pavé tactile** | défini dans une SSDT non lisible sous Windows → clé Linux |
+| `\_SB.I2CA.TPDD` | ASUP1200 (_CID PNP0C50) | **Pavé tactile** I2C-HID (SSDT11) | VoodooI2C + VoodooI2CHID, sans SSDT (voir constat 6) |
+| `\_SB.PLTF.P000..P007` | ACPI0007 | 8 processeurs (SSDT2 « CPUSSDT ») | **SSDT-CPUR** (objets `Processor`) |
 | `\_SB.ATKD` | PNP0C14, _UID "ATK" | WMI ASUS (touches Fn) | AsusSMC ou équivalent, à évaluer |
 | `\_SB.ASUP` | ASUS2018 | Bouton « mode avion » ASUS | sans importance |
 | `\_SB.PCI0.GPP2.BTH0` | QCOM6390 | Bluetooth Qualcomm (variante non montée sur votre machine) | ignorer |
@@ -37,22 +39,30 @@ iasl 20230628. Fichiers `.dsl` dans `captures/acpi-windows-20261218/`.
    « Low Power S0 Idle » (Modern Standby). macOS ne gère pas le S0ix sur plateforme AMD :
    **la mise en veille ne fonctionnera pas**. À désactiver sous macOS (`pmset`), couvercle compris.
 
-4. **Objets processeur absents** du DSDT et de la seule SSDT lue : ils sont dans une SSDT manquante.
-   Avec les correctifs AMD Vanilla et `ProvideCurrentCpuInfo`, ce n'est pas bloquant ; à vérifier
-   avec le relevé Linux (SSDT-CPUR éventuelle).
+4. **Processeurs déclarés en `Device (ACPI0007)`** sous `\_SB.PLTF` (SSDT2), sans objet `Processor`.
+   macOS en a besoin : **SSDT-CPUR** en déclare 8 (Processor ID 0x01 à 0x08, d'après la MADT),
+   visibles uniquement sous macOS.
 
 5. **VBIOS de la puce graphique** (table VFCT) : PCI 03:00.0, `1002:1506`, 44 544 octets,
    « Mendocino Generic VBIOS », ATOMBIOS 032.020.000.006 (102-MENDOCINO-006, 26/09/2022).
    Contient les tables ATOM (affichage eDP, mémoire réservée, horloges) utiles aux phases 3 et 4.
+
+6. **Pavé tactile** (SSDT11) : `\_SB.I2CA.TPDD`, _HID `ASUP1200` (car `TCTP = 0x40`), _CID `PNP0C50`,
+   adresse I2C **0x15** à 400 kHz, interruption **GpioInt sur la broche 8** de `\_SB.GPIO` (niveau, active basse).
+   `_STA` renvoie toujours 0x0F et `_DSM` fournit le descripteur HID : définition standard, **aucune SSDT
+   nécessaire a priori**. Le mode interruption GPIO dépend du support AMD de VoodooI2C ; à défaut, il
+   fonctionne en mode polling (moins fluide). Une SSDT forçant le polling n'est à écrire que si le
+   pavé tactile ne répond pas.
 
 ## SSDT produites
 
 | Fichier | Rôle | État |
 |---|---|---|
 | `acpi/SSDT-EC-USBX.dsl/.aml` | EC factice + alimentation USB | compilé (iasl : 0 erreur, 0 avertissement) |
+| `acpi/SSDT-CPUR.dsl/.aml` | 8 objets `Processor` pour macOS | compilé (0 erreur ; 8 avertissements « Processor() historique », attendus) |
 
 ## À faire
-- [ ] Relevé Linux live : les 17 SSDT manquantes (pavé tactile ASUP1200, processeurs)
-- [ ] SSDT du pavé tactile si VoodooI2C l'exige (mode GPIO ou polling)
+- [x] Relevé Linux live : les 18 SSDT
+- [ ] SSDT du pavé tactile seulement si VoodooI2C ne le fait pas fonctionner tel quel
 - [ ] Touches Fn : étudier les notifications de `\_SB.ATKD`
 - [ ] SSDT-PNLF : seulement quand un pilote graphique gère le rétroéclairage

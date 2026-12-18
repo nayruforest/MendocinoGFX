@@ -1,0 +1,96 @@
+[    0.705385] ACPI: bus type drm_connector registered
+[    0.718429] simple-framebuffer simple-framebuffer.0: [drm] Registered 1 planes with drm panic
+[    0.718451] [drm] Initialized simpledrm 1.0.0 for simple-framebuffer.0 on minor 0
+[    0.722261] simple-framebuffer simple-framebuffer.0: [drm] fb0: simpledrmdrmfb frame buffer device
+[    1.689440] amdgpu: Virtual CRAT table created for CPU
+[    1.689460] amdgpu: Topology: Add CPU node
+[    1.689650] amdgpu 0000:03:00.0: enabling device (0006 -> 0007)
+[    1.689712] amdgpu 0000:03:00.0: initializing kernel modesetting (IP DISCOVERY 0x1002:0x1506 0x1043:0x282D 0xC1).
+[    1.690611] amdgpu 0000:03:00.0: register mmio base: 0xD0500000
+[    1.690614] amdgpu 0000:03:00.0: register mmio size: 524288
+[    1.694190] amdgpu 0000:03:00.0: detected ip block number 0 <common_v1_0_0> (nv_common)
+[    1.694194] amdgpu 0000:03:00.0: detected ip block number 1 <gmc_v10_0_0> (gmc_v10_0)
+[    1.694198] amdgpu 0000:03:00.0: detected ip block number 2 <ih_v5_0_0> (navi10_ih)
+[    1.694200] amdgpu 0000:03:00.0: detected ip block number 3 <psp_v13_0_0> (psp)
+[    1.694203] amdgpu 0000:03:00.0: detected ip block number 4 <smu_v13_0_0> (smu)
+[    1.694206] amdgpu 0000:03:00.0: detected ip block number 5 <dce_v1_0_0> (dm)
+[    1.694209] amdgpu 0000:03:00.0: detected ip block number 6 <gfx_v10_0_0> (gfx_v10_0)
+[    1.694211] amdgpu 0000:03:00.0: detected ip block number 7 <sdma_v5_2_0> (sdma_v5_2)
+[    1.694214] amdgpu 0000:03:00.0: detected ip block number 8 <vcn_v3_0_0> (vcn_v3_0)
+[    1.694216] amdgpu 0000:03:00.0: detected ip block number 9 <jpeg_v3_0_0> (jpeg_v3_0)
+[    1.694251] amdgpu 0000:03:00.0: Fetched VBIOS from VFCT
+[    1.694255] amdgpu 0000:03:00.0: [drm] ATOM BIOS: 102-MENDOCINO-006, build: 612128  , ver: 032.020.000.006.000000, 2022/09/26
+[    1.699206] amdgpu 0000:03:00.0: AMD-Vi: PerfOpt armed on IOMMU0
+[    1.723808] amdgpu 0000:03:00.0: vgaarb: deactivate vga console
+[    1.723817] amdgpu 0000:03:00.0: Trusted Memory Zone (TMZ) feature enabled
+[    1.723890] amdgpu 0000:03:00.0: vm size is 262144 GB, 4 levels, block size is 9-bit, fragment size is 9-bit
+[    1.723901] amdgpu 0000:03:00.0: VRAM: 512M 0x000000F400000000 - 0x000000F41FFFFFFF (512M used)
+[    1.723905] amdgpu 0000:03:00.0: GART: 1024M 0x0000000000000000 - 0x000000003FFFFFFF
+[    1.723917] amdgpu 0000:03:00.0: [drm] Detected VRAM RAM=512M, BAR=512M
+[    1.723920] amdgpu 0000:03:00.0: [drm] RAM width 64bits LPDDR5
+[    1.724183] amdgpu 0000:03:00.0:  512M of VRAM memory ready
+[    1.724188] amdgpu 0000:03:00.0:  7627M of GTT memory ready.
+[    1.724219] amdgpu 0000:03:00.0: [drm] GART: num cpu pages 262144, num gpu pages 262144
+[    1.724705] amdgpu 0000:03:00.0: [drm] PCIE GART of 1024M enabled (table at 0x000000F41FC00000).
+[    1.725451] amdgpu 0000:03:00.0: [drm] Loading DMUB firmware via PSP: version=0x06001900
+[    1.726129] amdgpu 0000:03:00.0: [drm] use_doorbell being set to: [true]
+[    1.726161] amdgpu 0000:03:00.0: [VCN instance 0] Found VCN firmware Version ENC: 1.33 DEC: 4 VEP: 0 Revision: 34
+[    1.750001] amdgpu 0000:03:00.0: reserve 0xa00000 from 0xf41e000000 for PSP TMR
+[    1.892644] amdgpu 0000:03:00.0: RAS: optional ras ta ucode is not available
+[    1.903227] amdgpu 0000:03:00.0: RAP: optional rap ta ucode is not available
+[    1.903230] amdgpu 0000:03:00.0: SECUREDISPLAY: optional securedisplay ta ucode is not available
+[    1.903794] amdgpu 0000:03:00.0: smu driver if version = 0x00000004, smu fw if version = 0x00000004, smu fw program = 0, smu fw version = 0x005a3100 (90.49.0)
+[    1.905015] amdgpu 0000:03:00.0: SMU is initialized successfully!
+[    1.906099] amdgpu 0000:03:00.0: [drm] Display Core v3.2.392 initialized on DCN 3.1.6
+[    1.906106] amdgpu 0000:03:00.0: [drm] DP-HDMI FRL PCON supported
+[    1.907313] amdgpu 0000:03:00.0: [drm] DMUB hardware initialized: version=0x06001900
+[    1.963723] amdgpu 0000:03:00.0: [drm] eDP-1: PSR support 0, DC PSR ver 0, sink PSR ver 1 DPCD caps 0x7b su_y_granularity 0
+[    1.963922] amdgpu 0000:03:00.0: [drm] HDMI-A-1: PSR support 0, DC PSR ver -1, sink PSR ver 0 DPCD caps 0x0 su_y_granularity 0
+[    1.964616] amdgpu 0000:03:00.0: kiq ring mec 2 pipe 1 q 0
+[    1.969761] amdgpu: Virtual CRAT table created for GPU
+[    1.969979] amdgpu: Topology: Add GPU node [0x1002:0x1506]
+[    1.969999] amdgpu 0000:03:00.0: SE 1, SH per SE 1, CU per SH 2, active_cu_number 2
+[    1.970006] amdgpu 0000:03:00.0: ring gfx_0.0.0 uses VM inv eng 0 on hub 0
+[    1.970010] amdgpu 0000:03:00.0: ring gfx_0.1.0 uses VM inv eng 1 on hub 0
+[    1.970013] amdgpu 0000:03:00.0: ring comp_1.0.0 uses VM inv eng 4 on hub 0
+[    1.970015] amdgpu 0000:03:00.0: ring comp_1.1.0 uses VM inv eng 5 on hub 0
+[    1.970018] amdgpu 0000:03:00.0: ring comp_1.2.0 uses VM inv eng 6 on hub 0
+[    1.970021] amdgpu 0000:03:00.0: ring comp_1.3.0 uses VM inv eng 7 on hub 0
+[    1.970024] amdgpu 0000:03:00.0: ring comp_1.0.1 uses VM inv eng 8 on hub 0
+[    1.970027] amdgpu 0000:03:00.0: ring comp_1.1.1 uses VM inv eng 9 on hub 0
+[    1.970030] amdgpu 0000:03:00.0: ring comp_1.2.1 uses VM inv eng 10 on hub 0
+[    1.970032] amdgpu 0000:03:00.0: ring comp_1.3.1 uses VM inv eng 11 on hub 0
+[    1.970035] amdgpu 0000:03:00.0: ring kiq_0.2.1.0 uses VM inv eng 12 on hub 0
+[    1.970038] amdgpu 0000:03:00.0: ring sdma0 uses VM inv eng 13 on hub 0
+[    1.970041] amdgpu 0000:03:00.0: ring vcn_dec_0 uses VM inv eng 0 on hub 8
+[    1.970044] amdgpu 0000:03:00.0: ring vcn_enc_0.0 uses VM inv eng 1 on hub 8
+[    1.970047] amdgpu 0000:03:00.0: ring vcn_enc_0.1 uses VM inv eng 4 on hub 8
+[    1.970050] amdgpu 0000:03:00.0: ring jpeg_dec uses VM inv eng 5 on hub 8
+[    1.971943] amdgpu 0000:03:00.0: Runtime PM not available
+[    1.972638] amdgpu 0000:03:00.0: [drm] Using custom brightness curve
+[    1.973357] amdgpu 0000:03:00.0: [drm] Registered 4 planes with drm panic
+[    1.979548] [drm] Initialized amdgpu 3.64.0 for 0000:03:00.0 on minor 1
+[    1.987177] fbcon: amdgpudrmfb (fb0) is primary device
+[    1.987188] amdgpu 0000:03:00.0: [drm] fb0: amdgpudrmfb frame buffer device
+[    2.170654] [drm] pre_validate_dsc:1797 MST_DSC dsc precompute is not needed
+[    3.840208] systemd[1]: Load Kernel Module drm skipped, unmet condition check ConditionKernelModuleLoaded=!drm
+[    8.151221] snd_hda_intel 0000:03:00.1: bound 0000:03:00.0 (ops amdgpu_dm_audio_component_bind_ops [amdgpu])
+[  266.277076] amdgpu 0000:03:00.0: [drm] PCIE GART of 1024M enabled (table at 0x000000F41FC00000).
+[  266.277112] amdgpu 0000:03:00.0: SMU is resuming...
+[  266.279030] amdgpu 0000:03:00.0: SMU is resumed successfully!
+[  266.699602] amdgpu 0000:03:00.0: ring gfx_0.0.0 uses VM inv eng 0 on hub 0
+[  266.699610] amdgpu 0000:03:00.0: ring gfx_0.1.0 uses VM inv eng 1 on hub 0
+[  266.699613] amdgpu 0000:03:00.0: ring comp_1.0.0 uses VM inv eng 4 on hub 0
+[  266.699616] amdgpu 0000:03:00.0: ring comp_1.1.0 uses VM inv eng 5 on hub 0
+[  266.699619] amdgpu 0000:03:00.0: ring comp_1.2.0 uses VM inv eng 6 on hub 0
+[  266.699621] amdgpu 0000:03:00.0: ring comp_1.3.0 uses VM inv eng 7 on hub 0
+[  266.699623] amdgpu 0000:03:00.0: ring comp_1.0.1 uses VM inv eng 8 on hub 0
+[  266.699625] amdgpu 0000:03:00.0: ring comp_1.1.1 uses VM inv eng 9 on hub 0
+[  266.699628] amdgpu 0000:03:00.0: ring comp_1.2.1 uses VM inv eng 10 on hub 0
+[  266.699630] amdgpu 0000:03:00.0: ring comp_1.3.1 uses VM inv eng 11 on hub 0
+[  266.699633] amdgpu 0000:03:00.0: ring kiq_0.2.1.0 uses VM inv eng 12 on hub 0
+[  266.699635] amdgpu 0000:03:00.0: ring sdma0 uses VM inv eng 13 on hub 0
+[  266.699638] amdgpu 0000:03:00.0: ring vcn_dec_0 uses VM inv eng 0 on hub 8
+[  266.699641] amdgpu 0000:03:00.0: ring vcn_enc_0.0 uses VM inv eng 1 on hub 8
+[  266.699643] amdgpu 0000:03:00.0: ring vcn_enc_0.1 uses VM inv eng 4 on hub 8
+[  266.699645] amdgpu 0000:03:00.0: ring jpeg_dec uses VM inv eng 5 on hub 8

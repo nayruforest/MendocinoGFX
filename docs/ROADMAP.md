@@ -17,7 +17,7 @@
 - [x] Script d'extraction des tables ACPI sous Windows (`tools/collect_acpi_windows.ps1`)
 - [x] Tables ACPI récupérées (DSDT) et décompilées — voir docs/ACPI_ANALYSIS.md
 - [x] SSDT-EC-USBX
-- [ ] SSDT manquantes (pavé tactile, processeurs) via la clé Linux
+- [x] SSDT manquantes analysées : SSDT-CPUR écrite, pavé tactile sans SSDT a priori
 - [ ] EFI OpenCore : AMD Vanilla (4 cœurs), quirks AMD, SMBIOS MacBookPro16,3, VoodooPS2, USBToolBox
 - [ ] Sonoma installé, démarrage en framebuffer GOP (sans accélération)
 - [ ] Journal de démarrage verbeux (`-v keepsyms=1 debug=0x100`) récupéré
@@ -28,7 +28,8 @@
 - [x] Décodeur Python
 - [x] Script de relevé sous Linux live (`tools/collect_linux.sh`, voir LINUX_LIVE.md)
 - [x] Relevé Linux live effectué : versions des blocs confirmées, 18 SSDT, table discovery brute (10 240 o), VBIOS
-- [ ] Analyse de l'archive Linux : firmwares chargés, SSDT pavé tactile / processeurs
+- [x] Analyse de l'archive Linux : firmwares chargés, SSDT pavé tactile / processeurs
+- [x] Décodeur validé sur la vraie table (v1.1, 1 076 o, checksum OK, 32 blocs identiques au sysfs)
 - [ ] Test de MendocinoProbe sur la machine, comparaison avec le relevé Linux
 - [ ] Si la lecture VRAM échoue : lecture de la table via ACPI (`_DSM`) ou via le BAR0
 
@@ -41,7 +42,13 @@
 ## Phase 3 — Initialisation
 - [ ] Kext Lilu : routage des fonctions clés de X6000HWLibs
 - [ ] Mémoire : remplacer la gestion VRAM par la mémoire réservée (carveout UMA)
-- [ ] Firmware : charger les binaires Mendocino (linux-firmware : `gc_10_3_7_*`, `psp_13_0_8_*`, `dcn_3_1_6_dmcub`…)
+- [ ] Firmware : charger les binaires Mendocino. Liste confirmée par le relevé Linux :
+  - GC 10.3.7 : `gc_10_3_7_{pfp,me,ce,mec,mec2,rlc}` (PFP 0x0a, ME 0x04, CE 0x02, MEC/MEC2 0x0d, RLC 0x12)
+  - PSP 13.0.8 : `psp_13_0_8_{toc,asd,ta}` (TOC 7, ASD 0x210000f3, TA HDCP/DTM)
+  - SDMA 5.2.7 : `sdma_5_2_7` (0x09) · DCN 3.1.6 : `dcn_3_1_6_dmcub` (0x06001900, chargé via PSP)
+  - VCN : `vcn_3_1_2` (ENC 1.33, DEC 4)
+  - SMU : 90.49.0, **chargé par le BIOS** (pas de fichier à fournir)
+- [ ] Mémoire : VRAM (carveout) 512 Mo à 0xF400000000, GART 1 Go, PSP TMR 10 Mo réservés à 0xF41E000000
 - [ ] PSP / SMU : séquence d'initialisation, sans modifier les réglages d'alimentation
 
 ## Phase 4 — Affichage
