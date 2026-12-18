@@ -1,0 +1,17 @@
+{
+  "_note": "Versions figées. Pour mettre à jour : changer le tag ici, relancer le workflow « efi ».",
+  "opencore": {
+    "repo": "acidanthera/OpenCorePkg",
+    "tag": "1.0.8",
+    "asset": "^OpenCore-.*-DEBUG\\.zip$"
+  },
+  "kexts": [
+    {"repo": "acidanthera/Lilu",            "tag": "1.7.2",  "asset": "RELEASE\\.zip$", "kexts": ["Lilu.kext"]},
+    {"repo": "acidanthera/VirtualSMC",      "tag": "v1.3.5", "asset": "RELEASE\\.zip$", "kexts": ["VirtualSMC.kext", "SMCBatteryManager.kext"]},
+    {"repo": "acidanthera/VoodooPS2",       "tag": "v2.3.4", "asset": "RELEASE\\.zip$", "kexts": ["VoodooPS2Controller.kext"]},
+    {"repo": "VoodooI2C/VoodooI2C",         "tag": "v2.9.1", "asset": "\\.zip$",        "kexts": ["VoodooI2C.kext", "VoodooI2CHID.kext"]},
+    {"repo": "acidanthera/NVMeFix",         "tag": "1.1.3",  "asset": "RELEASE\\.zip$", "kexts": ["NVMeFix.kext"]},
+    {"repo": "acidanthera/AppleALC",        "tag": "1.9.8",  "asset": "RELEASE\\.zip$", "kexts": ["AppleALC.kext"]},
+    {"repo": "trulyspinach/SMCAMDProcessor","tag": "0.7.2",  "asset": "\\.zip$",        "kexts": ["AMDRyzenCPUPowerManagement.kext", "SMCAMDProcessor.kext"]}
+  ]
+}
