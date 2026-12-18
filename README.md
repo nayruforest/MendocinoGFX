@@ -17,7 +17,7 @@ sous **macOS Sonoma** sur un ASUS Vivobook Go E1504FA (Ryzen 5 7520U).
 | 4 | Affichage : DCN 3.0 → DCN 3.1.x | à faire |
 | 5 | Accélération : GFX, QE/CI, Metal | à faire |
 
-Détails : [docs/ROADMAP.md](docs/ROADMAP.md) · relevé sous Linux live : [docs/LINUX_LIVE.md](docs/LINUX_LIVE.md) · procédure de test : [docs/TESTING.md](docs/TESTING.md) · journal : [docs/JOURNAL.md](docs/JOURNAL.md)
+Détails : [docs/ROADMAP.md](docs/ROADMAP.md) · relevé sous Linux live : [docs/LINUX_LIVE.md](docs/LINUX_LIVE.md) · tables ACPI depuis Windows : [docs/WINDOWS_ACPI.md](docs/WINDOWS_ACPI.md) · procédure de test : [docs/TESTING.md](docs/TESTING.md) · journal : [docs/JOURNAL.md](docs/JOURNAL.md)
 
 ## Compilation
 

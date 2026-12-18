@@ -12,6 +12,8 @@
 
 ## Phase 0 — Banc d'essai
 - [ ] SSD USB externe + adaptateur USB-C → Ethernet (RTL8153)
+- [x] Script d'extraction des tables ACPI sous Windows (`tools/collect_acpi_windows.ps1`)
+- [ ] Tables ACPI récupérées (DSDT) et décompilées
 - [ ] EFI OpenCore : AMD Vanilla (4 cœurs), quirks AMD, SMBIOS MacBookPro16,3, VoodooPS2, USBToolBox
 - [ ] Sonoma installé, démarrage en framebuffer GOP (sans accélération)
 - [ ] Journal de démarrage verbeux (`-v keepsyms=1 debug=0x100`) récupéré

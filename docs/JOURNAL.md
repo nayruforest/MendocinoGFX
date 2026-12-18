@@ -15,3 +15,7 @@
   dmesg, tables ACPI) et de la procédure `docs/LINUX_LIVE.md`.
   Vérifié : syntaxe bash, exécution sans GPU AMD (dégradation propre), lecture d'une arborescence
   ip_discovery factice. Non vérifié : exécution sur le portable.
+- WSL2 écarté : pas de pilote amdgpu (GPU paravirtualisé via /dev/dxg), tables ACPI d'Hyper-V.
+- Ajout de `tools/collect_acpi_windows.ps1` (API GetSystemFirmwareTable, sans outil externe) et de
+  `docs/WINDOWS_ACPI.md`. Vérifié : analyse syntaxique PowerShell 7, décodage d'en-tête et checksum
+  sur une table factice. Non vérifié : exécution sous Windows (API kernel32 indisponible ici).
