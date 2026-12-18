@@ -14,6 +14,7 @@ import argparse
 import copy
 import json
 import plistlib
+import unicodedata
 
 CORE_COUNT = 4  # cœurs physiques du Ryzen 5 7520U
 
@@ -53,10 +54,16 @@ BOOT_ARGS = "-v keepsyms=1 debug=0x100 npci=0x3000 alcid=11"
 APPLE_NVRAM = "7C436110-AB2A-4BBB-A880-FE41995C9F82"
 
 
+def ascii(text):
+    """OpenCore n'accepte que l'ASCII dans les champs Comment."""
+    text = text.replace("\u2014", "-").replace("\u2019", "'")
+    return unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode()
+
+
 def kext_entry(template, bundle, exe, enabled, comment):
     e = copy.deepcopy(template)
     e.update({
-        "Arch": "x86_64", "BundlePath": bundle, "Comment": comment, "Enabled": enabled,
+        "Arch": "x86_64", "BundlePath": bundle, "Comment": ascii(comment), "Enabled": enabled,
         "ExecutablePath": exe, "MaxKernel": "", "MinKernel": "23.0.0" if "Mendocino" in bundle else "",
         "PlistPath": "Contents/Info.plist",
     })
@@ -87,7 +94,7 @@ def main():
     c["ACPI"]["Add"] = []
     for path, comment in ACPI:
         e = copy.deepcopy(acpi_tpl)
-        e.update({"Comment": comment, "Enabled": True, "Path": path})
+        e.update({"Comment": ascii(comment), "Enabled": True, "Path": path})
         c["ACPI"]["Add"].append(e)
     c["ACPI"]["Delete"] = []
     c["ACPI"]["Patch"] = []
@@ -188,6 +195,17 @@ def main():
     set_quirks(c["UEFI"]["Quirks"], {"ReleaseUsbOwnership": True, "RequestBootVarRouting": True,
                                     "ResizeGpuBars": -1, "UnblockFsConnect": False})
     c["UEFI"]["Output"]["ProvideConsoleGop"] = True
+
+    def check_ascii(node, where="config"):
+        if isinstance(node, dict):
+            for k, v in node.items():
+                check_ascii(v, f"{where}->{k}")
+        elif isinstance(node, list):
+            for i, v in enumerate(node):
+                check_ascii(v, f"{where}[{i}]")
+        elif isinstance(node, str) and not node.isascii():
+            raise SystemExit(f"caractère non ASCII : {where} = {node!r}")
+    check_ascii(c)
 
     with open(a.out, "wb") as f:
         plistlib.dump(c, f, sort_keys=True)

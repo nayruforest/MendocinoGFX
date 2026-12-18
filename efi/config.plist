@@ -140,7 +140,7 @@
 				<key>BundlePath</key>
 				<string>VirtualSMC.kext</string>
 				<key>Comment</key>
-				<string>Émulation SMC</string>
+				<string>Emulation SMC</string>
 				<key>Enabled</key>
 				<true/>
 				<key>ExecutablePath</key>
@@ -212,7 +212,7 @@
 				<key>BundlePath</key>
 				<string>VoodooI2C.kext/Contents/PlugIns/VoodooGPIO.kext</string>
 				<key>Comment</key>
-				<string>GPIO (pavé tactile)</string>
+				<string>GPIO (pave tactile)</string>
 				<key>Enabled</key>
 				<true/>
 				<key>ExecutablePath</key>
@@ -266,7 +266,7 @@
 				<key>BundlePath</key>
 				<string>VoodooI2C.kext</string>
 				<key>Comment</key>
-				<string>Contrôleurs I2C AMD</string>
+				<string>Controleurs I2C AMD</string>
 				<key>Enabled</key>
 				<true/>
 				<key>ExecutablePath</key>
@@ -284,7 +284,7 @@
 				<key>BundlePath</key>
 				<string>VoodooI2CHID.kext</string>
 				<key>Comment</key>
-				<string>Pavé tactile ASUP1200 (I2C-HID)</string>
+				<string>Pave tactile ASUP1200 (I2C-HID)</string>
 				<key>Enabled</key>
 				<true/>
 				<key>ExecutablePath</key>
@@ -338,7 +338,7 @@
 				<key>BundlePath</key>
 				<string>AMDRyzenCPUPowerManagement.kext</string>
 				<key>Comment</key>
-				<string>Gestion d'énergie CPU — à activer après la première installation</string>
+				<string>Gestion d'energie CPU - a activer apres la premiere installation</string>
 				<key>Enabled</key>
 				<false/>
 				<key>ExecutablePath</key>
@@ -356,7 +356,7 @@
 				<key>BundlePath</key>
 				<string>SMCAMDProcessor.kext</string>
 				<key>Comment</key>
-				<string>Capteurs CPU (nécessite AMDRyzenCPUPowerManagement)</string>
+				<string>Capteurs CPU (necessite AMDRyzenCPUPowerManagement)</string>
 				<key>Enabled</key>
 				<false/>
 				<key>ExecutablePath</key>
@@ -374,7 +374,7 @@
 				<key>BundlePath</key>
 				<string>MendocinoProbe.kext</string>
 				<key>Comment</key>
-				<string>MendocinoGFX phase 1 — sonde en lecture seule, à activer après l'installation</string>
+				<string>MendocinoGFX phase 1 - sonde en lecture seule, a activer apres l'installation</string>
 				<key>Enabled</key>
 				<false/>
 				<key>ExecutablePath</key>
