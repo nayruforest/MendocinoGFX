@@ -20,7 +20,9 @@
 - [x] Kext IOKit : attache PCI, infos PCI, mappage BAR5
 - [x] Dump de la table IP discovery dans l'IORegistry
 - [x] Décodeur Python
-- [ ] Test sur la machine, confirmation des versions de blocs
+- [x] Script de relevé sous Linux live (`tools/collect_linux.sh`, voir LINUX_LIVE.md)
+- [ ] Relevé Linux live effectué : versions des blocs, firmwares, tables ACPI
+- [ ] Test de MendocinoProbe sur la machine, comparaison avec le relevé Linux
 - [ ] Si la lecture VRAM échoue : lecture de la table via ACPI (`_DSM`) ou via le BAR0
 
 ## Phase 2 — Cartographie

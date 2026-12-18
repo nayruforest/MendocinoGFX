@@ -7,3 +7,11 @@
 - Phase 1 : squelette de `MendocinoProbe.kext` (sonde lecture seule) + décodeur `tools/parse_ipdiscovery.py`.
   Vérifié : syntaxe du kext contre MacKernelSDK (clang 18), décodeur testé sur une table synthétique.
   Non vérifié : compilation/édition de liens complète (nécessite le runner macOS), comportement sur la machine.
+
+## 2026-12-18
+- Une VM ne peut pas exposer l'iGPU (pas de passthrough d'iGPU sous VMware/Hyper-V) : référence choisie =
+  le pilote Linux `amdgpu` sur la vraie machine, depuis une clé live.
+- Ajout de `tools/collect_linux.sh` (lecture seule : sysfs ip_discovery, debugfs firmware/discovery/VBIOS,
+  dmesg, tables ACPI) et de la procédure `docs/LINUX_LIVE.md`.
+  Vérifié : syntaxe bash, exécution sans GPU AMD (dégradation propre), lecture d'une arborescence
+  ip_discovery factice. Non vérifié : exécution sur le portable.
