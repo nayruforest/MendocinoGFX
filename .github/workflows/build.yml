@@ -53,6 +53,11 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 tools/assemble_efi.py --out dist
 
+      - name: Contenu de l'EFI
+        run: |
+          find dist -not -path '*/Kexts/*/*' | sort
+          du -sh dist/EFI
+
       - uses: actions/upload-artifact@v4
         with:
           name: EFI-phase0-${{ github.sha }}

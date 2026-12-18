@@ -35,3 +35,14 @@
   GFX, SDMA, VCN). Décodeur `parse_ipdiscovery.py` validé sur la vraie table (checksum OK, 32 blocs).
   Liste des firmwares établie (ROADMAP phase 3). SSDT11 : pavé tactile `\_SB.I2CA.TPDD` (I2C 0x15,
   GPIO 8). SSDT2 : processeurs en ACPI0007 → **SSDT-CPUR** écrite et compilée.
+
+## 2026-12-18 (suite) — EFI de la phase 0
+- Valeurs vérifiées dans le guide Dortania (AMD/zen.md) : identifiant de récupération Sonoma
+  `Mac-226CB3C6A851A671` (et non celui supposé de mémoire), 4 patchs `cpuid_cores_per_package`.
+- `tools/make_config.py` génère config.plist depuis le Sample.plist d'OpenCore 1.0.8 + patches AMD_Vanilla
+  (cœurs = 4). SMBIOS MacBookPro16,3 via macserial compilé depuis les sources.
+- `tools/assemble_efi.py` (CI) télécharge OpenCore et les kexts aux versions de `efi/components.json`,
+  vérifie chaque chemin du config.plist, lance ocvalidate 1.0.8 : « No issues found ».
+  Corrections en route : asset VoodooI2C (DEBUG/RELEASE), SMCAMDProcessor publié sous 0.7.2f1,
+  commentaires non ASCII refusés par ocvalidate.
+- Non vérifié : démarrage réel sur la machine.

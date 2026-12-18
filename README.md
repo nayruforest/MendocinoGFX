@@ -10,7 +10,7 @@ sous **macOS Sonoma** sur un ASUS Vivobook Go E1504FA (Ryzen 5 7520U).
 
 | Phase | Objectif | État |
 |---|---|---|
-| 0 | Banc d'essai : Sonoma démarré en framebuffer GOP, réseau USB Ethernet | à faire |
+| 0 | Banc d'essai : Sonoma démarré en framebuffer GOP, réseau USB Ethernet | **EFI prêt (artefact « EFI-phase0 »), à tester** — [docs/EFI.md](docs/EFI.md) |
 | 1 | `MendocinoProbe.kext` : sonde en lecture seule, dump de la table IP discovery | **code prêt, à tester** |
 | 2 | Cartographie des kexts Apple `AMDRadeonX6000*` et de l'approche NootedRed / NootRX | à faire |
 | 3 | Initialisation : mémoire partagée (UMA), firmware PSP/SMU | à faire |

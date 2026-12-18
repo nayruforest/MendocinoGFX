@@ -18,7 +18,8 @@
 - [x] Tables ACPI récupérées (DSDT) et décompilées — voir docs/ACPI_ANALYSIS.md
 - [x] SSDT-EC-USBX
 - [x] SSDT manquantes analysées : SSDT-CPUR écrite, pavé tactile sans SSDT a priori
-- [ ] EFI OpenCore : AMD Vanilla (4 cœurs), quirks AMD, SMBIOS MacBookPro16,3, VoodooPS2, USBToolBox
+- [x] EFI OpenCore 1.0.8 : AMD Vanilla (4 cœurs), quirks Zen, SMBIOS MacBookPro16,3, VoodooPS2, VoodooI2C — généré par `tools/make_config.py`, assemblé et validé (`ocvalidate` : aucun problème) par la CI
+- [ ] Carte des ports USB (USBToolBox) si nécessaire
 - [ ] Sonoma installé, démarrage en framebuffer GOP (sans accélération)
 - [ ] Journal de démarrage verbeux (`-v keepsyms=1 debug=0x100`) récupéré
 
