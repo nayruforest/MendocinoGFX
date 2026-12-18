@@ -97,9 +97,12 @@ grep -iE 'firmware|discovery|vram|gart|smu|psp|dmub|dcn|error|fail' "$OUT/dmesg_
 ls /lib/firmware/amdgpu/ 2>/dev/null | grep -E '^(gc_10_3_7|psp_13_0_8|dcn_3_1_6|vcn_3_1_2|sdma_5_2_7|yellow_carp)' >"$OUT/firmware_disponibles.txt"
 
 # --- Tables ACPI (utiles pour les SSDT de la phase 0) -------------------------
+# MSDM / SLIC contiennent la clé de produit Windows : jamais copiées.
 for t in /sys/firmware/acpi/tables/*; do
+	case "$(basename "$t")" in MSDM*|SLIC*) say "$(basename "$t") : non copiée (clé de produit Windows)"; continue ;; esac
 	[ -f "$t" ] && cp "$t" "$OUT/acpi/" 2>/dev/null
 done
+say "SSDT trouvées : $(ls /sys/firmware/acpi/tables/ | grep -c '^SSDT')"
 for t in /sys/firmware/acpi/tables/*/*; do
 	[ -f "$t" ] && cp "$t" "$OUT/acpi/$(basename "$(dirname "$t")")_$(basename "$t")" 2>/dev/null
 done

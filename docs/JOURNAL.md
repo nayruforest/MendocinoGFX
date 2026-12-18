@@ -26,3 +26,4 @@
   EC en accès mémoire (pas d'ECEnabler a priori), I2C/GPIO actifs sous macOS (TSOS reste 0x75),
   **pas de S3** (Modern Standby seulement → pas de veille sous macOS), pavé tactile et processeurs
   dans des SSDT manquantes. VBIOS Mendocino identifié dans la VFCT. Première SSDT : SSDT-EC-USBX.
+- `collect_linux.sh` : MSDM/SLIC (clé de produit Windows) ne sont plus copiées ; affiche le nombre de SSDT.
