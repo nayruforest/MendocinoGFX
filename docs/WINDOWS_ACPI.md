@@ -26,6 +26,11 @@ n'est pas modifiée.
 5. Collez `resume.txt` dans la conversation et déposez le `.zip` dans le dépôt GitHub
    (page d'accueil du dépôt → **Add file → Upload files** → **Commit changes**).
 
+## Confidentialité
+La table **MSDM** contient la clé de produit Windows du PC. Le script la liste mais ne l'enregistre
+jamais (même chose pour SLIC). Si vous avez une archive produite par une version plus ancienne du
+script, supprimez `MSDM.aml` avant de la partager.
+
 ## Limite
 Quand une signature existe en plusieurs exemplaires (souvent **SSDT**), Windows ne donne accès
 qu'au premier. Le script le signale. La DSDT, la plus importante, est toujours complète.

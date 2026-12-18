@@ -19,3 +19,6 @@
 - Ajout de `tools/collect_acpi_windows.ps1` (API GetSystemFirmwareTable, sans outil externe) et de
   `docs/WINDOWS_ACPI.md`. Vérifié : analyse syntaxique PowerShell 7, décodage d'en-tête et checksum
   sur une table factice. Non vérifié : exécution sous Windows (API kernel32 indisponible ici).
+- Premier lancement sous Windows : 16 tables lues, 18 SSDT présentes (une seule lisible), **DSDT absente**
+  de l'énumération Windows. Correctif : demande explicite de DSDT/FACS, secours par le registre
+  (`HKLM\HARDWARE\ACPI\DSDT`). MSDM (clé de produit Windows) n'est plus enregistrée.

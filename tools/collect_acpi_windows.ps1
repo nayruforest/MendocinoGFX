@@ -61,6 +61,27 @@ for ($i = 0; $i + 4 -le $list.Length; $i += 4) {
     $ids += [BitConverter]::ToUInt32($list, $i)
 }
 
+# La DSDT et la FACS ne figurent pas dans la liste renvoyee par Windows (elles sont
+# referencees par la FACP, pas par la XSDT) : on les demande explicitement.
+foreach ($extra in @('DSDT', 'FACS')) {
+    $extraId = [BitConverter]::ToUInt32([System.Text.Encoding]::ASCII.GetBytes($extra), 0)
+    if ($ids -notcontains $extraId) { $ids += $extraId }
+}
+
+# Tables jamais enregistrees : MSDM contient la cle de produit Windows du PC.
+$private = @('MSDM', 'SLIC')
+
+# Secours pour la DSDT : copie conservee par Windows dans le registre
+function Get-DsdtFromRegistry {
+    try {
+        $root = 'HKLM:\HARDWARE\ACPI\DSDT'
+        $oemKey = Get-ChildItem $root | Select-Object -First 1
+        $tableKey = Get-ChildItem $oemKey.PSPath | Select-Object -First 1
+        $revKey = Get-ChildItem $tableKey.PSPath | Select-Object -First 1
+        return [byte[]](Get-ItemProperty -Path $revKey.PSPath -Name '00000000').'00000000'
+    } catch { return $null }
+}
+
 Say ""
 Say ("{0,-6} {1,8} {2,4} {3,-8} {4,-10} {5}" -f 'Table', 'Octets', 'Rev', 'OEM', 'OEM table', 'Checksum')
 
@@ -74,9 +95,20 @@ foreach ($id in $ids) {
     $seen[$sig] = 1
 
     $len = [MgfxFirmware]::GetSystemFirmwareTable($ACPI, $id, $null, 0)
-    if ($len -eq 0) { Say ("{0,-6} illisible" -f $sig); continue }
-    $buf = New-Object byte[] $len
-    [void][MgfxFirmware]::GetSystemFirmwareTable($ACPI, $id, $buf, $len)
+    $buf = $null
+    if ($len -gt 0) {
+        $buf = New-Object byte[] $len
+        [void][MgfxFirmware]::GetSystemFirmwareTable($ACPI, $id, $buf, $len)
+    } elseif ($sig -eq 'DSDT') {
+        $buf = Get-DsdtFromRegistry
+        if ($buf) { Say "(DSDT lue depuis le registre Windows)" }
+    }
+    if (-not $buf) { Say ("{0,-6} illisible" -f $sig); continue }
+
+    if ($private -contains $sig) {
+        Say ("{0,-6} {1,8}  non enregistree (contient la cle de produit Windows)" -f $sig, $buf.Length)
+        continue
+    }
 
     $file = Join-Path $outDir ($sig + '.aml')
     [IO.File]::WriteAllBytes($file, $buf)
