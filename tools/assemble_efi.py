@@ -19,6 +19,7 @@ import re
 import shutil
 import subprocess
 import sys
+import urllib.error
 import urllib.request
 import zipfile
 
@@ -35,7 +36,14 @@ def api(url):
 
 
 def download_asset(repo, tag, pattern):
-    rel = api(f"https://api.github.com/repos/{repo}/releases/tags/{tag}")
+    try:
+        rel = api(f"https://api.github.com/repos/{repo}/releases/tags/{tag}")
+    except urllib.error.HTTPError as e:
+        if e.code != 404:
+            raise
+        rel = api(f"https://api.github.com/repos/{repo}/releases/latest")
+        print(f"  ! {repo} : pas de release publiée pour le tag {tag}, "
+              f"utilisation de la dernière release ({rel['tag_name']})")
     assets = [a for a in rel["assets"] if re.search(pattern, a["name"])]
     if len(assets) != 1:
         names = [a["name"] for a in rel["assets"]]
